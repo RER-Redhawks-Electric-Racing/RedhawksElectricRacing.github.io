@@ -1,0 +1,51 @@
+{
+  "workingName": "The Hemlock",
+  "heading": "A motorcycle drivetrain, re-engineered for the water.",
+  "intro": "Our drivetrain is built around an outboard tower from Konny, fitted with a drive shaft and motor adapter plate we are designing and building ourselves to carry an air-cooled motorcycle motor and controller from Ventus. A scoop and fan on the tower keep it all cool, and a 13s3p battery pack at the back of the hull powers the boat.",
+  "specs": [
+    {
+      "value": "9 ft",
+      "label": "Length overall"
+    },
+    {
+      "value": "81 kW",
+      "label": "Ventus Ryuga motor"
+    },
+    {
+      "value": "~30 mph",
+      "label": "Target top speed"
+    },
+    {
+      "value": "13s3p",
+      "label": "NMC pack, just under the 55.5 V limit"
+    },
+    {
+      "value": "7×11 in",
+      "label": "Donated propeller (diameter × pitch)"
+    },
+    {
+      "value": "Custom",
+      "label": "Drive shaft and adapter plate"
+    }
+  ],
+  "decisionTitle": "Why we chose the Ventus Ryuga",
+  "decisionText": "Our calculations showed the Ryuga delivers the best continuous power output within the competition's voltage and current limits. It's also cheaper and lighter than a pair of ME1616 motors, a setup other teams have explored.",
+  "cutawaySteps": [
+    {
+      "title": "Outboard tower",
+      "text": "The heart of our mechanical project: an outboard tower from Konny, fitted with a drive shaft and motor adapter plate we design and build ourselves."
+    },
+    {
+      "title": "Motor and controller",
+      "text": "An 81 kW Ventus Ryuga motor and Ventus Aetos Pro controller mount directly on the tower."
+    },
+    {
+      "title": "Power system",
+      "text": "A 13s3p NMC battery pack and wiring power the boat. The pack sits at the back of the hull to leave room for our racer, who drives kneeling."
+    },
+    {
+      "title": "Cooling",
+      "text": "A scoop on the tower rams air over the controller and motor, and a fan keeps air moving at low speeds or when slowing down."
+    }
+  ]
+}

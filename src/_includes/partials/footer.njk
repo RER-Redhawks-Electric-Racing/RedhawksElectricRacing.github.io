@@ -1,0 +1,13 @@
+<footer class="site-footer">
+<div class="wrap">
+<div class="brand">
+<a href="/" class="brand-logo"><img src="{{ site.teamLogo }}" alt="{{ site.teamShort }} logo, home"></a>
+<div><div class="fname">{{ site.teamFull }}</div><div>{{ site.university }}</div></div>
+<a href="{{ site.universityUrl }}" class="uni-logo" aria-label="Seattle University website"><img src="{{ site.universityLogo }}" alt="Seattle University logo"></a>
+</div>
+<div class="cols">
+<div><h4>Contact</h4><div>{% if site.email and site.email[0] != '[' %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% else %}{{ site.email }}{% endif %}</div></div>
+<div><h4>Follow</h4><div>{{ site.instagram }} · {{ site.linkedin }}</div></div>
+</div>
+</div>
+</footer>

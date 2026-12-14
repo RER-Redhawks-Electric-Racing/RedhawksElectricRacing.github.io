@@ -1,0 +1,195 @@
+---
+layout: layouts/base.njk
+---
+{%- set mailto -%}{% include "partials/mailto.njk" %}{%- endset -%}
+{%- set latest = collections.posts[0] -%}
+
+<section id="top" class="hero" data-hero>
+  <div class="hero-mark" aria-hidden="true" data-mark>{{ site.teamShort }}</div>
+  <div class="hero-inner wrap">
+    <p class="eyebrow light">{{ home.heroEyebrow }}</p>
+    <h1>{{ home.heroHeadline }}</h1>
+    <p class="hero-intro">{{ site.teamFull }} ({{ site.teamShort }}) {{ home.heroIntro }}</p>
+    <div class="hero-ctas">
+      <a class="btn btn-white" href="/blog/">Follow the build</a>
+      <a class="btn btn-outline" href="#sponsors">Support the team</a>
+    </div>
+    <div class="countdown-label">Countdown to {{ site.raceName }} · {{ site.raceLocation }} · {{ site.raceDate | longDate }}</div>
+    <div class="countdown" data-countdown aria-live="off">
+      <div><b data-cd="days">–</b><span>Days</span></div>
+      <div><b data-cd="hours">–</b><span>Hours</span></div>
+      <div><b data-cd="minutes">–</b><span>Minutes</span></div>
+      <div><b data-cd="seconds">–</b><span>Seconds</span></div>
+    </div>
+  </div>
+  {% include "partials/waves.svg.njk" %}
+</section>
+
+<section id="boat" class="section">
+  <div class="wrap split" style="align-items: flex-start">
+    <div>
+      <p class="eyebrow">The Boat · Working name: {{ boat.workingName }}</p>
+      <h2 class="h2">{{ boat.heading }}</h2>
+      <p class="lead">{{ boat.intro }}</p>
+      <div class="specs">
+        {%- for s in boat.specs %}
+        <div><b>{{ s.value }}</b><span>{{ s.label }}</span></div>
+        {%- endfor %}
+      </div>
+    </div>
+    <div class="stack">
+      {%- if home.buildPhoto %}
+      <img class="photo photo-slot" src="{{ home.buildPhoto }}" alt="{{ home.buildPhotoAlt }}">
+      {%- else %}
+      <div class="placeholder photo-slot">Build photo coming soon</div>
+      {%- endif %}
+      <div class="decision">
+        <div class="eyebrow light" style="margin: 0; font-size: 12px">Design decision</div>
+        <h3>{{ boat.decisionTitle }}</h3>
+        <p>{{ boat.decisionText }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inside" class="cutaway" aria-labelledby="inside-title">
+  <div class="cutaway-track" data-cutaway>
+    <div class="cutaway-stage">
+      <div class="cutaway-figure">
+        <div class="fig-head"><span class="fig-title">Fig. 01 · Drivetrain cutaway</span><span><span class="fig-num" data-step-num>0{{ boat.cutawaySteps.length }}</span> / 0{{ boat.cutawaySteps.length }} · <span data-step-name>{{ (boat.cutawaySteps | last).title }}</span></span></div>
+        {% include "partials/cutaway.svg.njk" %}
+        <p class="fig-note">Schematic, not to scale.</p>
+      </div>
+      <div class="cutaway-steps">
+        <p class="eyebrow light" style="color: #D4D4D4">Inside the boat</p>
+        <h2 id="inside-title">How the drivetrain fits together</h2>
+        <div class="progress"><i data-progress></i></div>
+        {%- for st in boat.cutawaySteps %}
+        <div class="step{% if loop.last %} active{% endif %}" data-step="{{ loop.index0 }}">
+          <div class="n">0{{ loop.index }}</div>
+          <div><div class="t">{{ st.title }}</div><div class="d">{{ st.text }}</div></div>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competition" class="section">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">{{ site.raceName }} 2027</p>
+        <h2 class="h2">About the competition</h2>
+        <p class="lead">{{ competition.intro }}</p>
+        <div style="margin-top: 28px">
+          <div class="label">How it's scored · 100 points</div>
+          <div class="scorebar">{% for s in competition.scoring %}<span style="flex: {{ s.points }} 1 0"></span>{% endfor %}</div>
+          <div class="scorelabels">{% for s in competition.scoring %}<div style="flex: {{ s.points }} 1 0; min-width: 0"><b>{{ s.points }}</b> {{ s.label }}</div>{% endfor %}</div>
+        </div>
+        <div class="links-row">
+          <a class="link-strong" href="{{ site.pepUrl }}">Visit the ASNE PEP site →</a>
+          {%- if site.rulesPdf %}
+          <a class="link-strong" href="{{ site.rulesPdf }}">Read the PEP27 planing rules (PDF) →</a>
+          {%- endif %}
+        </div>
+      </div>
+      <div class="stack" style="gap: 16px">
+        <div class="race-card">
+          <div class="eyebrow light" style="margin: 0; font-size: 12px">Where we're racing</div>
+          <div class="row"><span class="name">{{ site.raceName }}</span><span class="days"><span data-days-left>–</span> days to go</span></div>
+          <div class="meta">{{ site.raceDate | longDate }} (tentative) · {{ site.raceLocation }} · White paper and video due {{ site.paperDue | longDate }}</div>
+        </div>
+        <div class="road">
+          <div class="label">Road to race day</div>
+          <div class="now"><div class="tag">NOW</div><div data-now></div></div>
+          <div class="next"><div class="tag" style="color: var(--muted); margin: 14px 0 2px">NEXT MILESTONES</div><div data-next></div></div>
+          <a href="/roadmap/" style="display: inline-block; margin-top: 12px; font-weight: 600; font-size: 14px">View the full roadmap →</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 72px">
+      <h3 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600">Rules that shape our design</h3>
+      <p style="margin: 8px 0 0; font-size: 16px; color: var(--muted)">The PEP27 planing rules set hard limits that drive our engineering decisions.</p>
+      <div class="rules">
+        {%- for r in competition.rules %}
+        <div class="rule"><b>{{ r.value }}</b><h4>{{ r.title }}</h4><p>{{ r.text }}</p></div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="updates" class="section bg-blush">
+  <div class="wrap">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 40px">
+      <div><p class="eyebrow">Build log</p><h2 class="h2">Latest updates</h2></div>
+      <a class="link-strong" href="/blog/">All posts →</a>
+    </div>
+    {%- if latest %}
+    <a class="feature" href="{{ latest.url }}">
+      <div class="feature-media">{% if latest.data.cover %}<img src="{{ latest.data.cover }}" alt="{{ latest.data.coverAlt }}">{% else %}<div class="placeholder" style="height: 100%; border-radius: 0">Cover image</div>{% endif %}</div>
+      <div class="feature-body">
+        <div class="meta">{{ latest.date | longDate }} · {{ latest.data.category }} · {{ latest.data.readTime }}</div>
+        <h3>{{ latest.data.title }}</h3>
+        <p>{{ latest.data.excerpt }}</p>
+        <span class="more">Read the post →</span>
+      </div>
+    </a>
+    {%- endif %}
+    <p style="margin: 20px 0 0; font-size: 15px; color: var(--muted)">More build updates are coming as we move from research into construction.</p>
+  </div>
+</section>
+
+<section id="sponsors" class="section center">
+  <div class="wrap">
+    <p class="eyebrow">Sponsors</p>
+    <h2 class="h2">Powered by our partners</h2>
+    <p style="margin: 20px auto 0; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 620px">{{ home.sponsorIntro }}</p>
+    <div class="perks">{% for p in home.sponsorPerks %}<span>{{ p }}</span>{% endfor %}</div>
+    <div class="logo-grid">
+      {%- for o in sponsors.organizations %}
+      <a class="logo-card" href="{{ o.url }}">
+        <div class="logo"><img src="{{ o.logo }}" alt="{{ o.name }} logo"></div>
+        <div class="body"><div class="name">{{ o.name }}</div><div class="desc">{{ o.description }}</div><div class="go">{{ o.linkText }} →</div></div>
+      </a>
+      {%- endfor %}
+    </div>
+    {%- if sponsors.supporters.length %}
+    <div class="thanks">
+      <div class="label">With thanks to</div>
+      <p style="margin: 8px 0 0; font-size: 15px; color: var(--muted)">Individuals who have donated parts, time and expertise to the team.</p>
+      <div class="thanks-grid">
+        {%- for p in sponsors.supporters %}
+        <div><b>{{ p.name }}</b><span>{{ p.contribution }}</span></div>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endif %}
+    <a class="btn btn-red" style="margin-top: 40px" href="{{ mailto }}">Become a sponsor</a>
+  </div>
+</section>
+
+<section id="team" class="section" style="padding-top: 0">
+  <div class="wrap team-card">
+    <figure>
+      <img src="{{ home.teamPhoto }}" alt="{{ home.teamPhotoAlt }}">
+      <figcaption>{{ home.teamPhotoCaption }}</figcaption>
+    </figure>
+    <div class="text">
+      <p class="eyebrow">The team</p>
+      <h2 class="h2" style="font-size: 40px">{{ home.teamHeading }}</h2>
+      <p style="margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: var(--body)">{{ home.teamIntro }}</p>
+      <div class="roster">
+        {%- for g in team.groups %}
+        <div><div class="label" style="font-size: 11px">{{ g.name }}</div><ul>{% for m in g.members %}<li>{{ m }}</li>{% endfor %}</ul></div>
+        {%- endfor %}
+      </div>
+      {%- if team.advisors.length %}
+      <div class="advisors"><div class="label" style="font-size: 11px">Faculty advisors</div><p>{% for a in team.advisors %}{{ a.name }} · {{ a.role }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p></div>
+      {%- endif %}
+      <p style="margin: 20px 0 0; font-size: 16px; line-height: 1.6; color: var(--body)">{{ home.partnerText }}</p>
+      <a class="btn btn-red" style="margin-top: 28px" href="{{ mailto }}">Partner with us</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+{
+  "seasonStart": "2026-10-01",
+  "phases": [
+    {
+      "name": "Design & PDR",
+      "start": "2026-10-01",
+      "end": "2026-12-04",
+      "summary": "Research, concept selection, detailed design and calculations"
+    },
+    {
+      "name": "Ordering",
+      "start": "2026-12-04",
+      "end": "2027-01-05",
+      "summary": "Ordering and receiving components"
+    },
+    {
+      "name": "Build",
+      "start": "2026-11-20",
+      "end": "2027-02-03",
+      "summary": "Adapter plate, battery pack, tower, cooling scoop, steering and safety systems"
+    },
+    {
+      "name": "Test & train",
+      "start": "2027-01-08",
+      "end": "2027-03-26",
+      "summary": "Motor and cooling tests, dock and water testing, driver training"
+    },
+    {
+      "name": "Documentation",
+      "start": "2027-01-25",
+      "end": "2027-03-19",
+      "summary": "Critical Design Review, white paper, video and qualifying run"
+    }
+  ],
+  "milestones": [
+    {
+      "date": "2026-12-04",
+      "label": "Preliminary Design Review"
+    },
+    {
+      "date": "2027-02-15",
+      "label": "Critical Design Review"
+    },
+    {
+      "date": "2027-03-12",
+      "label": "White paper + video due"
+    },
+    {
+      "date": "2027-03-19",
+      "label": "Qualifying video (200 m run)"
+    },
+    {
+      "date": "2027-04-02",
+      "label": "Race day at PEP West"
+    }
+  ]
+}

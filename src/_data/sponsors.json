@@ -1,0 +1,36 @@
+{
+  "organizations": [
+    {
+      "name": "ASNE PEP",
+      "description": "American Society of Naval Engineers, Promoting Electric Propulsion program",
+      "logo": "/assets/img/asne-logo.png",
+      "url": "https://www.navalengineers.org",
+      "linkText": "navalengineers.org"
+    },
+    {
+      "name": "Zin Boats",
+      "description": "Industry partner and engineering liaison",
+      "logo": "/assets/img/zin-logo.png",
+      "url": "https://www.zinboats.com",
+      "linkText": "zinboats.com"
+    }
+  ],
+  "supporters": [
+    {
+      "name": "Brandon Cushing",
+      "contribution": "Donated our hydroplane hull"
+    },
+    {
+      "name": "Brad Cole",
+      "contribution": "Donated our propeller"
+    },
+    {
+      "name": "Andrew Robbins",
+      "contribution": "Engineer and former PEP competitor for Princeton, helping extensively with our design process"
+    },
+    {
+      "name": "Kyle [last name]",
+      "contribution": "Hydroplane racer, training our team on gas-powered race boats"
+    }
+  ]
+}

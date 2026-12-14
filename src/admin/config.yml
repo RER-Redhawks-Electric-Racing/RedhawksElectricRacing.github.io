@@ -1,0 +1,201 @@
+# Content editor for the Redhawks Electric Racing website (Sveltia CMS).
+# GitHub organization and repository that hold this website.
+backend:
+  name: github
+  repo: RER-Redhawks-Electric-Racing/RedhawksElectricRacing.github.io
+  branch: main
+
+publish_mode: simple
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+site_url: /
+display_url: /
+
+collections:
+  - name: posts
+    label: Build log posts
+    label_singular: Post
+    description: Each post appears on the Blog page. The newest one is featured on the homepage.
+    folder: src/blog/posts
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Publish date, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+      - { name: author, label: Author, widget: string }
+      - name: category
+        label: Category
+        widget: select
+        options: [Team news, Drivetrain, Cooling, Power system, Hull, Testing, Competition]
+      - { name: readTime, label: Read time, widget: string, default: "3 min read", hint: "For example: 4 min read" }
+      - { name: excerpt, label: Summary, widget: text, hint: "One or two sentences. Shown under the title and on the post card." }
+      - { name: cover, label: Cover image, widget: image, required: false, hint: "Landscape photo, at least 2000 px wide." }
+      - { name: coverAlt, label: Cover description (for screen readers), widget: string, required: false }
+      - { name: coverCaption, label: Cover caption, widget: string, required: false }
+      - { name: body, label: Post, widget: markdown, hint: "Cite sources as [1], [2] and list them under References in the same order." }
+      - name: sources
+        label: References (ASME format)
+        widget: list
+        required: false
+        summary: "{{fields.text}}"
+        hint: 'Format: Author or Organization, Year, "Title," Publisher, City, State, accessed Month Day, Year,'
+        fields:
+          - { name: text, label: Reference, widget: text }
+          - { name: url, label: Link (optional), widget: string, required: false }
+
+  - name: settings
+    label: Website content
+    description: Text, people, sponsors and dates shown across the site.
+    files:
+      - name: site
+        label: Team and contact details
+        file: src/_data/site.json
+        fields:
+          - { name: teamShort, label: Team short name, widget: string, hint: "For example: RER" }
+          - { name: teamFull, label: Team full name, widget: string }
+          - { name: university, label: University, widget: string }
+          - { name: email, label: Team email, widget: string }
+          - { name: instagram, label: Instagram, widget: string }
+          - { name: linkedin, label: LinkedIn, widget: string }
+          - { name: raceName, label: Race name, widget: string }
+          - { name: raceDate, label: Race date, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+          - { name: raceStart, label: Countdown target (date and time with UTC offset), widget: string, hint: "For example: 2027-04-02T08:00:00-07:00" }
+          - { name: raceLocation, label: Race location, widget: string }
+          - { name: paperDue, label: White paper and video due, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+          - { name: pepUrl, label: ASNE PEP website, widget: string }
+          - { name: rulesPdf, label: Rules PDF, widget: file, required: false, hint: "Leave empty to hide the rules link." }
+          - { name: teamLogo, label: Team logo (white version, shown on the red header and dark footer), widget: image }
+          - { name: universityLogo, label: University logo, widget: image }
+          - { name: universityUrl, label: University website, widget: string }
+
+      - name: home
+        label: Homepage text and photos
+        file: src/_data/home.json
+        fields:
+          - { name: heroEyebrow, label: Hero small heading, widget: string }
+          - { name: heroHeadline, label: Hero headline, widget: string }
+          - { name: heroIntro, label: Hero intro (follows the team name), widget: text }
+          - { name: sponsorIntro, label: Sponsors intro, widget: text }
+          - { name: sponsorPerks, label: Sponsor perks, widget: list, field: { name: perk, label: Perk, widget: string } }
+          - { name: teamHeading, label: Team heading, widget: string }
+          - { name: teamIntro, label: Team intro, widget: text }
+          - { name: partnerText, label: Partner invitation, widget: text }
+          - { name: teamPhoto, label: Team photo, widget: image }
+          - { name: teamPhotoAlt, label: Team photo description (for screen readers), widget: string }
+          - { name: teamPhotoCaption, label: Team photo caption, widget: string }
+          - { name: buildPhoto, label: Build photo (The Boat section), widget: image, required: false }
+          - { name: buildPhotoAlt, label: Build photo description, widget: string, required: false }
+
+      - name: boat
+        label: The boat
+        file: src/_data/boat.json
+        fields:
+          - { name: workingName, label: Boat working name, widget: string }
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - name: specs
+            label: Specs (best with 6)
+            widget: list
+            summary: "{{fields.value}} · {{fields.label}}"
+            fields:
+              - { name: value, label: Value, widget: string, hint: "Keep short, for example 81 kW" }
+              - { name: label, label: Label, widget: string }
+          - { name: decisionTitle, label: Design decision title, widget: string }
+          - { name: decisionText, label: Design decision text, widget: text }
+          - name: cutawaySteps
+            label: Cutaway steps (keep 4, in this order, to match the drawing)
+            widget: list
+            allow_add: false
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+
+      - name: competition
+        label: About the competition
+        file: src/_data/competition.json
+        fields:
+          - { name: intro, label: Intro, widget: text }
+          - name: scoring
+            label: Scoring (points should add up to 100)
+            widget: list
+            summary: "{{fields.points}} · {{fields.label}}"
+            fields:
+              - { name: points, label: Points, widget: number, value_type: int }
+              - { name: label, label: Label, widget: string }
+          - name: rules
+            label: Rules that shape our design (best with 6)
+            widget: list
+            summary: "{{fields.value}} · {{fields.title}}"
+            fields:
+              - { name: value, label: Big number, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+
+      - name: schedule
+        label: Roadmap schedule
+        file: src/_data/schedule.json
+        description: Statuses (done, in progress, upcoming) update automatically from these dates.
+        fields:
+          - { name: seasonStart, label: Season start, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+          - name: phases
+            label: Phases
+            widget: list
+            summary: "{{fields.name}} ({{fields.start}} to {{fields.end}})"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: start, label: Start, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+              - { name: end, label: End, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+              - { name: summary, label: Summary, widget: string }
+          - name: milestones
+            label: Key milestones (in date order, race day last)
+            widget: list
+            summary: "{{fields.date}} · {{fields.label}}"
+            fields:
+              - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+              - { name: label, label: Label, widget: string }
+
+      - name: sponsors
+        label: Sponsors and supporters
+        file: src/_data/sponsors.json
+        fields:
+          - name: organizations
+            label: Sponsor organizations
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: description, label: Description, widget: string }
+              - { name: logo, label: Logo (PNG or SVG, transparent background), widget: image }
+              - { name: url, label: Website, widget: string }
+              - { name: linkText, label: Link text, widget: string, hint: "For example: zinboats.com" }
+          - name: supporters
+            label: Individual supporters (ask permission first)
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: contribution, label: Contribution, widget: string }
+
+      - name: team
+        label: Team members
+        file: src/_data/team.json
+        fields:
+          - name: groups
+            label: Groups
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Group name, widget: string }
+              - { name: members, label: Members, widget: list, field: { name: member, label: Name, widget: string } }
+          - name: advisors
+            label: Faculty advisors
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Department, widget: string }

@@ -1,0 +1,14 @@
+{
+  "name": "rer-website",
+  "version": "1.0.0",
+  "description": "Website for Redhawks Electric Racing, Seattle University's ASNE PEP electric boat team",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  },
+  "type": "module",
+  "private": true
+}

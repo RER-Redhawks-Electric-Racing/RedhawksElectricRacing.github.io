@@ -1,0 +1,35 @@
+{
+  "groups": [
+    {
+      "name": "Mechanical engineering",
+      "members": [
+        "Cole Purohit",
+        "Ben Murphy",
+        "John Deisko Bohem",
+        "Indie Heinemann-Rueda",
+        "Ian Agopsowicz",
+        "Bryson Ting"
+      ]
+    },
+    {
+      "name": "Electrical & computer engineering",
+      "members": [
+        "Faith Man",
+        "Andrew Yang",
+        "Rollan Cabalar",
+        "Ethan Rosario",
+        "Archer Lepke"
+      ]
+    }
+  ],
+  "advisors": [
+    {
+      "name": "Dr. Shuman Teodora",
+      "role": "Mechanical engineering"
+    },
+    {
+      "name": "Jeremy Thomas",
+      "role": "Electrical & computer engineering"
+    }
+  ]
+}

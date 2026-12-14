@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+title: Roadmap
+permalink: /roadmap/
+description: Our road from concept to race day at PEP West on April 2, 2027.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow light">Roadmap</p>
+    <h1>Our road to {{ site.raceName }}</h1>
+    <p>Our working schedule from concept to race day on {{ site.raceDate | longDate }} in {{ site.raceLocation }}. We registered in the Crewed – Planing division. Statuses update automatically from our planned dates.</p>
+    <div class="season"><div class="bar"><i data-season-bar></i></div><span data-season-text></span></div>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom: 0; padding-top: 56px">
+  <div class="wrap">
+    <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+      <h2 style="margin: 0; font-size: 32px">Phases</h2>
+      <div class="legend"><span><i class="bar-done"></i>Done</span><span><i class="bar-active"></i>In progress</span><span><i class="bar-upcoming"></i>Upcoming</span></div>
+    </div>
+    <div class="gantt-scroll">
+      <div class="gantt" data-gantt>
+        <div class="g-head"><div class="g-label label" style="font-size: 11px">Phase</div><div class="g-track" data-months></div></div>
+        {%- for p in schedule.phases %}
+        <div class="g-row" data-phase="{{ loop.index0 }}">
+          <div class="g-label">
+            <div class="g-name">{{ p.name }} <span class="badge s-upcoming" data-badge>Upcoming</span></div>
+            <div class="g-sum">{{ p.summary }}</div>
+            <div class="g-when" data-when></div>
+          </div>
+          <div class="g-track"><span class="g-bar bar-upcoming" data-bar></span></div>
+        </div>
+        {%- endfor %}
+        <div class="today" data-today><span>TODAY</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 56px; padding-bottom: 96px">
+  <div class="wrap">
+    <h2 style="margin: 0; font-size: 32px">Key milestones</h2>
+    <div class="milestones" data-milestones>
+      {%- for m in schedule.milestones %}
+      <div data-ms="{{ loop.index0 }}"><div class="d">{{ m.date }}</div><div class="l">{{ m.label }}</div></div>
+      {%- endfor %}
+    </div>
+    <p style="margin: 32px 0 0; font-size: 16px; color: var(--body)">For the details behind each phase, follow our <a href="/blog/">build log</a>.</p>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+{
+  "heroEyebrow": "Seattle University · ASNE PEP West 2027",
+  "heroHeadline": "Seattle U is going electric on the water.",
+  "heroIntro": "is a first-year Seattle University team designing, building and racing an electric boat in the American Society of Naval Engineers' Promoting Electric Propulsion competition.",
+  "sponsorIntro": "Sponsors fund parts, testing and travel to competition.",
+  "sponsorPerks": [
+    "Logo on the hull",
+    "Logo and link on our website",
+    "Thank-you posts on social media",
+    "Recognition in our white paper and video"
+  ],
+  "teamHeading": "Eleven engineers, one boat.",
+  "teamIntro": "We're 11 Seattle University engineering students in our first PEP season.",
+  "partnerText": "Clubs, organizations and companies interested in collaborating with us are always welcome.",
+  "teamPhoto": "/assets/uploads/me-team.jpg",
+  "teamPhotoAlt": "Members of the team's mechanical engineering group standing behind a hydroplane race boat in the shop",
+  "teamPhotoCaption": "Members of our mechanical engineering team in the shop. Full-team photo coming soon.",
+  "buildPhoto": "",
+  "buildPhotoAlt": ""
+}

@@ -1,0 +1,49 @@
+{
+  "intro": "Promoting Electric Propulsion (PEP) is a national collegiate competition run by the American Society of Naval Engineers (ASNE) and sponsored by the Office of Naval Research. University teams design, build and race their own electric boats. We're competing in the Crewed – Planing division, where the hull rises up and skims across the water at speed. This is our first year competing.",
+  "scoring": [
+    {
+      "points": 20,
+      "label": "White paper"
+    },
+    {
+      "points": 20,
+      "label": "Video"
+    },
+    {
+      "points": 60,
+      "label": "Race: 40 for finishing all 5 laps, up to 20 for a top-5 place"
+    }
+  ],
+  "rules": [
+    {
+      "value": "5 mi",
+      "title": "Race distance",
+      "text": "Crewed boats race five 1-mile laps, earning 8 points for each completed lap."
+    },
+    {
+      "value": "55.5 V",
+      "title": "Voltage cap",
+      "text": "Total system voltage must stay at or below 55.5 V, with capacity under 500 Ah."
+    },
+    {
+      "value": "45 min",
+      "title": "Time on the water",
+      "text": "Each race-day heat is capped at 45 minutes, and there is no charging on site."
+    },
+    {
+      "value": "0 kits",
+      "title": "No pre-built drives",
+      "text": "Motor, controls, gearing, shaft and prop can't come pre-assembled. Teams integrate their own system."
+    },
+    {
+      "value": "5 s",
+      "title": "Kill switch",
+      "text": "The main power disconnect must be reachable within 5 seconds, and the battery must stay secured if the boat capsizes."
+    },
+    {
+      "value": "6 in",
+      "title": "Freeboard",
+      "text": "Fully loaded with the racer aboard, the lowest point where water could flood in must sit at least 6 inches above the waterline."
+    }
+  ]
+}

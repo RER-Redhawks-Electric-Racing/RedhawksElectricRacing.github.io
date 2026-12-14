@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+title: Build log
+permalink: /blog/
+description: Updates from Redhawks Electric Racing as we design, build and race our electric boat.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow light">Build log</p>
+    <h1>Latest updates</h1>
+    <p>Follow along as we design, build and race our electric boat for {{ site.raceName }}.</p>
+  </div>
+</section>
+<section class="section bg-blush" style="padding-top: 56px">
+  <div class="wrap post-list">
+    {%- for post in collections.posts %}
+    <a class="feature" href="{{ post.url }}">
+      <div class="feature-media">{% if post.data.cover %}<img src="{{ post.data.cover }}" alt="{{ post.data.coverAlt }}">{% else %}<div class="placeholder" style="height: 100%; border-radius: 0">Cover image</div>{% endif %}</div>
+      <div class="feature-body">
+        <div class="meta">{{ post.date | longDate }} · {{ post.data.category }} · {{ post.data.readTime }}</div>
+        <h3>{{ post.data.title }}</h3>
+        <p>{{ post.data.excerpt }}</p>
+        <span class="more">Read the post →</span>
+      </div>
+    </a>
+    {%- endfor %}
+  </div>
+</section>

@@ -1,0 +1,18 @@
+{
+  "teamShort": "RER",
+  "teamFull": "Redhawks Electric Racing",
+  "teamLogo": "/assets/img/rer-logo-white.svg",
+  "university": "Seattle University",
+  "email": "[team-email]",
+  "instagram": "[Instagram]",
+  "linkedin": "[LinkedIn]",
+  "raceName": "PEP West",
+  "raceDate": "2027-04-02",
+  "raceStart": "2027-04-02T08:00:00-07:00",
+  "raceLocation": "Bremerton, WA",
+  "paperDue": "2027-03-12",
+  "pepUrl": "https://navalengineers.org/pep",
+  "rulesPdf": "/assets/docs/PEP27-Rules-Planing.pdf",
+  "universityLogo": "/assets/img/su-logo.png",
+  "universityUrl": "https://www.seattleu.edu"
+}

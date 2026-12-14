@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+---
+{%- set mailto -%}{% include "partials/mailto.njk" %}{%- endset -%}
+<article class="article">
+  <div class="col">
+    <a href="/blog/" style="font-size: 15px; font-weight: 600; text-decoration: none">← Build log</a>
+    <div class="meta">{{ page.date | longDate }} · {{ category }} · {{ readTime }}{% if author %} · By {{ author }}{% endif %}</div>
+    <h1>{{ title }}</h1>
+    {%- if excerpt %}<p class="dek">{{ excerpt }}</p>{% endif %}
+    {%- if cover %}
+    <figure><img src="{{ cover }}" alt="{{ coverAlt }}">{% if coverCaption %}<figcaption>{{ coverCaption }}</figcaption>{% endif %}</figure>
+    {%- endif %}
+    <div class="prose">
+{{ content | citeLinks | safe }}
+    </div>
+    <div class="cta">
+      <div><div class="t">Help us get to race day</div><div class="s">Sponsorships fund parts, testing and travel to {{ site.raceName }}.</div></div>
+      <a class="btn btn-red" href="{{ mailto }}" style="padding: 14px 24px">Become a sponsor</a>
+    </div>
+    {%- if sources and sources.length %}
+    <div class="refs">
+      <h2>References</h2>
+      <ol>{% for r in sources %}<li id="ref-{{ loop.index }}"><span>[{{ loop.index }}]</span><span>{{ r.text }}{% if r.url %} <a href="{{ r.url }}">{{ r.url }}</a>{% endif %}.</span></li>{% endfor %}</ol>
+    </div>
+    {%- endif %}
+  </div>
+</article>
