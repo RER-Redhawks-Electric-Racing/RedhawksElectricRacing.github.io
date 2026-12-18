@@ -2,14 +2,14 @@
 # GitHub organization and repository that hold this website.
 backend:
   name: github
-  repo: RER-Redhawks-Electric-Racing/RedhawksElectricRacing.github.io
+  repo: RedhawksElectricRacing/RedhawksElectricRacing.github.io
   branch: main
 
 publish_mode: simple
 media_folder: src/assets/uploads
 public_folder: /assets/uploads
-site_url: https://rer-redhawks-electric-racing.github.io/RedhawksElectricRacing.github.io/
-display_url: https://rer-redhawks-electric-racing.github.io/RedhawksElectricRacing.github.io/
+site_url: https://redhawkselectricracing.github.io/
+display_url: https://redhawkselectricracing.github.io/
 
 collections:
   - name: posts
