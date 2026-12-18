@@ -25,7 +25,69 @@ layout: layouts/base.njk
   {% include "partials/waves.svg.njk" %}
 </section>
 
-<section id="boat" class="section">
+<section id="competition" class="section">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">The challenge · {{ site.raceName }} 2027</p>
+        <h2 class="h2">About the competition</h2>
+        <p class="lead">{{ competition.intro }}</p>
+        <div style="margin-top: 28px">
+          <div class="label">How it's scored · 100 points</div>
+          <div class="scorebar">{% for s in competition.scoring %}<span style="flex: {{ s.points }} 1 0"></span>{% endfor %}</div>
+          <div class="scorelabels">{% for s in competition.scoring %}<div style="flex: {{ s.points }} 1 0; min-width: 0"><b>{{ s.points }}</b> {{ s.label }}</div>{% endfor %}</div>
+        </div>
+        <div class="links-row">
+          <a class="link-strong" href="{{ site.pepUrl }}">Visit the ASNE PEP site →</a>
+          {%- if site.rulesPdf %}
+          <a class="link-strong" href="{{ site.rulesPdf }}">Read the PEP27 planing rules (PDF) →</a>
+          {%- endif %}
+        </div>
+      </div>
+      <div class="stack" style="gap: 16px">
+        <div class="race-card">
+          <div class="eyebrow light" style="margin: 0; font-size: 12px">Where we're racing</div>
+          <div class="row"><span class="name">{{ site.raceName }}</span><span class="days"><span data-days-left>–</span> days to go</span></div>
+          <dl class="race-details">{% for d in competition.raceDetails %}<dt>{{ d.label }}</dt><dd>{{ d.value }}</dd>{% endfor %}</dl>
+        </div>
+        <div class="road">
+          <div class="label">Road to race day</div>
+          <div class="now"><div class="tag">NOW</div><div data-now></div></div>
+          <div class="next"><div class="tag" style="color: var(--muted); margin: 14px 0 2px">NEXT MILESTONES</div><div data-next></div></div>
+          <a href="/roadmap/" style="display: inline-block; margin-top: 12px; font-weight: 600; font-size: 14px">View the full roadmap →</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 72px">
+      <h3 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600">Who we're up against</h3>
+      <p style="margin: 8px 0 0; font-size: 16px; color: var(--muted)">{{ competition.rivalsIntro }}</p>
+      <div class="rivals">
+        <div class="rival-field">
+          <h4>The {{ site.raceName }} field</h4>
+          <div class="chips">{% for u in competition.westField %}<span>{{ u }}</span>{% endfor %}<span class="us">{{ site.university }}</span></div>
+          <p>{{ competition.westFieldNote }}</p>
+        </div>
+        <div class="rival-results">
+          <h4>{{ competition.resultsTitle }}</h4>
+          <ol>{% for r in competition.results %}<li><span><i>{{ loop.index }}</i>{{ r.team }}</span><span class="mono">{{ r.time }} · {{ r.points }} pts</span></li>{% endfor %}</ol>
+          <p>{{ competition.resultsNote }}</p>
+          {%- if competition.resultsUrl %}<a class="link-strong" href="{{ competition.resultsUrl }}">See the full PEP26 results →</a>{% endif %}
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 72px">
+      <h3 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600">Rules that shape our design</h3>
+      <p style="margin: 8px 0 0; font-size: 16px; color: var(--muted)">{{ competition.rulesIntro }}</p>
+      <div class="rules">
+        {%- for r in competition.rules %}
+        <div class="rule"><b>{{ r.value }}</b><h4>{{ r.title }}</h4><p>{{ r.text }}</p></div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="boat" class="section section-rule">
   <div class="wrap split" style="align-items: flex-start">
     <div>
       <p class="eyebrow">The Boat · Working name: {{ boat.workingName }}</p>
@@ -75,50 +137,7 @@ layout: layouts/base.njk
   </div>
 </section>
 
-<section id="competition" class="section">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="eyebrow">{{ site.raceName }} 2027</p>
-        <h2 class="h2">About the competition</h2>
-        <p class="lead">{{ competition.intro }}</p>
-        <div style="margin-top: 28px">
-          <div class="label">How it's scored · 100 points</div>
-          <div class="scorebar">{% for s in competition.scoring %}<span style="flex: {{ s.points }} 1 0"></span>{% endfor %}</div>
-          <div class="scorelabels">{% for s in competition.scoring %}<div style="flex: {{ s.points }} 1 0; min-width: 0"><b>{{ s.points }}</b> {{ s.label }}</div>{% endfor %}</div>
-        </div>
-        <div class="links-row">
-          <a class="link-strong" href="{{ site.pepUrl }}">Visit the ASNE PEP site →</a>
-          {%- if site.rulesPdf %}
-          <a class="link-strong" href="{{ site.rulesPdf }}">Read the PEP27 planing rules (PDF) →</a>
-          {%- endif %}
-        </div>
-      </div>
-      <div class="stack" style="gap: 16px">
-        <div class="race-card">
-          <div class="eyebrow light" style="margin: 0; font-size: 12px">Where we're racing</div>
-          <div class="row"><span class="name">{{ site.raceName }}</span><span class="days"><span data-days-left>–</span> days to go</span></div>
-          <div class="meta">{{ site.raceDate | longDate }} (tentative) · {{ site.raceLocation }} · White paper and video due {{ site.paperDue | longDate }}</div>
-        </div>
-        <div class="road">
-          <div class="label">Road to race day</div>
-          <div class="now"><div class="tag">NOW</div><div data-now></div></div>
-          <div class="next"><div class="tag" style="color: var(--muted); margin: 14px 0 2px">NEXT MILESTONES</div><div data-next></div></div>
-          <a href="/roadmap/" style="display: inline-block; margin-top: 12px; font-weight: 600; font-size: 14px">View the full roadmap →</a>
-        </div>
-      </div>
-    </div>
-    <div style="margin-top: 72px">
-      <h3 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600">Rules that shape our design</h3>
-      <p style="margin: 8px 0 0; font-size: 16px; color: var(--muted)">The PEP27 planing rules set hard limits that drive our engineering decisions.</p>
-      <div class="rules">
-        {%- for r in competition.rules %}
-        <div class="rule"><b>{{ r.value }}</b><h4>{{ r.title }}</h4><p>{{ r.text }}</p></div>
-        {%- endfor %}
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <section id="updates" class="section bg-blush">
   <div class="wrap">
@@ -143,10 +162,12 @@ layout: layouts/base.njk
 
 <section id="sponsors" class="section center">
   <div class="wrap">
-    <p class="eyebrow">Sponsors</p>
-    <h2 class="h2">Powered by our partners</h2>
+    <p class="eyebrow">Sponsor the build</p>
+    <h2 class="h2">{{ home.sponsorHeading }}</h2>
     <p style="margin: 20px auto 0; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 620px">{{ home.sponsorIntro }}</p>
-    <div class="perks">{% for p in home.sponsorPerks %}<span>{{ p }}</span>{% endfor %}</div>
+    <div class="needs">{% for n in home.sponsorNeeds %}<div><div class="tag">{{ n.tag }}</div><h3>{{ n.title }}</h3><p>{{ n.text }}</p></div>{% endfor %}</div>
+    <div class="label" style="margin-top: 40px">What partners get</div>
+    <div class="perks" style="margin-top: 14px">{% for p in home.sponsorPerks %}<span>{{ p }}</span>{% endfor %}</div>
     <div class="logo-grid">
       {%- for o in sponsors.organizations %}
       <a class="logo-card" href="{{ o.url }}">
@@ -187,6 +208,9 @@ layout: layouts/base.njk
       </div>
       {%- if team.advisors.length %}
       <div class="advisors"><div class="label" style="font-size: 11px">Faculty advisors</div><p>{% for a in team.advisors %}{{ a.name }} · {{ a.role }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p></div>
+      {%- endif %}
+      {%- if team.liaisons and team.liaisons.length %}
+      <div class="advisors" style="margin-top: 16px"><div class="label" style="font-size: 11px">Industry liaison</div><p>{% for a in team.liaisons %}{{ a.name }} · {{ a.role }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p></div>
       {%- endif %}
       <p style="margin: 20px 0 0; font-size: 16px; line-height: 1.6; color: var(--body)">{{ home.partnerText }}</p>
       <a class="btn btn-red" style="margin-top: 28px" href="{{ mailto }}">Partner with us</a>

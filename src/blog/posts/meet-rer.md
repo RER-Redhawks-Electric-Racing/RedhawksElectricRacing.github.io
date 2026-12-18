@@ -4,7 +4,7 @@ date: 2026-12-13
 author: Cole Purohit
 category: Team news
 readTime: 4 min read
-excerpt: "Eleven engineering students, a donated hydroplane hull and a race date: April 2, 2027. Here's who we are, what we're building and how you can follow along."
+excerpt: "Eleven senior engineers, a donated hydroplane hull and a race date: April 2, 2027. Here's who we are, what we're building and how you can follow along."
 cover: /assets/uploads/me-team.jpg
 coverAlt: Members of the team's mechanical engineering group standing behind a hydroplane race boat in the shop
 coverCaption: Members of our mechanical engineering team in the shop.
@@ -17,13 +17,13 @@ sources:
     url: https://www.onr.navy.mil/media-center/news-releases/electric-boat-competition-sparks-interest-naval-science-careers
 ---
 
-This year, 11 Seattle University engineering students are taking on a new challenge: designing, building and racing an electric boat. Our target is PEP West on April 2, 2027, in Bremerton, WA. It's our first year competing, and this build log is where we'll share the whole process, from early research to race day.
+This year, 11 senior engineers at Seattle University are taking on our capstone: designing, building and racing an electric race boat. Our target is PEP West on April 2, 2027, in Bremerton, WA, the first PEP West ever held. It's Seattle U's first year in the competition, and this build log is where we'll share the whole process, from early research to race day.
 
 ## What is PEP?
 
 Promoting Electric Propulsion (PEP) is a national collegiate competition run by the American Society of Naval Engineers (ASNE) and sponsored by the Office of Naval Research [1, 3]. University teams design, build and race their own electric boats, and there's no shortcut: teams can't buy a pre-built motor or kit, so every team has to source, integrate and wire its own propulsion system [2].
 
-Scoring rewards engineering on paper as much as on the water. A white paper and a video presentation are worth 20 points each, and the race is worth 60. Crewed boats earn 8 points for each completed lap of the 5-mile course, plus up to 20 points for a top-five finish [2].
+Scoring rewards engineering on paper as much as on the water. A white paper and a video presentation are worth 20 points each, and the race is worth 60. Crewed boats earn up to 40 points for completing the 5-mile course, plus up to 20 points for a top-five finish [2].
 
 ## What we're building
 

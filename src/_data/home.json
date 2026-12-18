@@ -1,8 +1,31 @@
 {
   "heroEyebrow": "Seattle University · ASNE PEP West 2027",
   "heroHeadline": "Seattle U is going electric on the water.",
-  "heroIntro": "is a first-year Seattle University team designing, building and racing an electric boat in the American Society of Naval Engineers' Promoting Electric Propulsion competition.",
-  "sponsorIntro": "Sponsors fund parts, testing and travel to competition.",
+  "heroIntro": "is a team of 11 mechanical and electrical engineers building an electric boat with a target speed of 30 mph. We're Seattle University seniors building it as our capstone project, and we're the first team from Seattle U ever to compete. In April 2027, we'll race it against universities from across the West at PEP West, a national electric boat competition.",
+  "sponsorHeading": "Put your name on Seattle U's first electric race boat",
+  "sponsorIntro": "We're looking for partners in four areas. Every contribution goes straight into the boat, and every partner rides along on it.",
+  "sponsorNeeds": [
+    {
+      "tag": "01 · Funding",
+      "title": "Help us get to the start line",
+      "text": "Battery cells, motor-controller hardware, safety gear and the trip to Bremerton on race day."
+    },
+    {
+      "tag": "02 · Parts and materials",
+      "title": "Put your parts in the boat",
+      "text": "Lithium cells, marine-grade wiring, fuses and contactors, hardware, and composites for hull repair and fairings."
+    },
+    {
+      "tag": "03 · Machining and fabrication",
+      "title": "Lend us your shop",
+      "text": "CNC, waterjet or welding time for our custom drive shaft and motor adapter plate."
+    },
+    {
+      "tag": "04 · Testing and expertise",
+      "title": "Get us on the water",
+      "text": "On-water test time, dock or launch access, towing, and mentorship from marine and electrical engineers."
+    }
+  ],
   "sponsorPerks": [
     "Logo on the hull",
     "Logo and link on our website",
@@ -10,7 +33,7 @@
     "Recognition in our white paper and video"
   ],
   "teamHeading": "Eleven engineers, one boat.",
-  "teamIntro": "We're 11 Seattle University engineering students in our first PEP season.",
+  "teamIntro": "We're 11 senior engineers from Seattle University's mechanical and electrical and computer engineering programs, and this boat is our capstone: one year to design it, build it and race it against universities from across the West.",
   "partnerText": "Clubs, organizations and companies interested in collaborating with us are always welcome.",
   "teamPhoto": "/assets/uploads/me-team.jpg",
   "teamPhotoAlt": "Members of the team's mechanical engineering group standing behind a hydroplane race boat in the shop",

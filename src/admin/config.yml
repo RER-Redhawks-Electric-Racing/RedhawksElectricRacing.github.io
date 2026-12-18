@@ -78,7 +78,16 @@ collections:
           - { name: heroEyebrow, label: Hero small heading, widget: string }
           - { name: heroHeadline, label: Hero headline, widget: string }
           - { name: heroIntro, label: Hero intro (follows the team name), widget: text }
+          - { name: sponsorHeading, label: Sponsors heading, widget: string }
           - { name: sponsorIntro, label: Sponsors intro, widget: text }
+          - name: sponsorNeeds
+            label: What we're looking for from sponsors (best with 4)
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: tag, label: Small label, widget: string, hint: "For example: 01 · Funding" }
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
           - { name: sponsorPerks, label: Sponsor perks, widget: list, field: { name: perk, label: Perk, widget: string } }
           - { name: teamHeading, label: Team heading, widget: string }
           - { name: teamIntro, label: Team intro, widget: text }
@@ -126,6 +135,28 @@ collections:
             fields:
               - { name: points, label: Points, widget: number, value_type: int }
               - { name: label, label: Label, widget: string }
+          - name: raceDetails
+            label: Where we're racing (key facts)
+            widget: list
+            summary: "{{fields.label}}: {{fields.value}}"
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: value, label: Value, widget: string }
+          - { name: rivalsIntro, label: "Who we're up against: intro", widget: text }
+          - { name: westField, label: "PEP West field (other universities)", widget: list, field: { name: school, label: University, widget: string } }
+          - { name: westFieldNote, label: PEP West field note, widget: text }
+          - { name: resultsTitle, label: Results heading, widget: string }
+          - name: results
+            label: Results to beat
+            widget: list
+            summary: "{{fields.team}} · {{fields.time}}"
+            fields:
+              - { name: team, label: Team, widget: string }
+              - { name: time, label: Time, widget: string }
+              - { name: points, label: Points, widget: string }
+          - { name: resultsNote, label: Results note, widget: text }
+          - { name: resultsUrl, label: Full results link, widget: string, required: false }
+          - { name: rulesIntro, label: Rules intro, widget: text }
           - name: rules
             label: Rules that shape our design (best with 6)
             widget: list
@@ -199,3 +230,11 @@ collections:
             fields:
               - { name: name, label: Name, widget: string }
               - { name: role, label: Department, widget: string }
+          - name: liaisons
+            label: Industry liaisons
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Role and company, widget: string }

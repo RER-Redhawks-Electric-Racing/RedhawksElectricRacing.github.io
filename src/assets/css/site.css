@@ -291,6 +291,31 @@ h1, h2, h3 { font-family: var(--display); }
   .feature-body { padding: 24px; }
   .scorelabels { flex-direction: column; }
 }
+/* Challenge section additions */
+.section-rule { border-top: 1px solid #F3E7E8; }
+.race-details { display: grid; grid-template-columns: auto 1fr; column-gap: 20px; row-gap: 8px; margin: 16px 0 0; font-size: 15px; }
+.race-details dt { color: var(--pink); }
+.race-details dd { margin: 0; color: #fff; }
+.rivals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.rivals h4 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 700; line-height: 1.2; }
+.rival-field { background: #141414; color: #fff; border-radius: 12px; padding: 28px; }
+.rival-field .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.rival-field .chips span { border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.rival-field .chips .us { background: #fff; color: var(--red); border-color: #fff; font-weight: 600; }
+.rival-field p { margin: 18px 0 0; font-size: 14px; line-height: 1.55; color: #D4D4D4; }
+.rival-results { background: var(--blush); border-radius: 12px; padding: 28px; }
+.rival-results ol { list-style: none; margin: 12px 0 0; padding: 0; }
+.rival-results li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.rival-results li i { font-style: normal; font-family: var(--mono); color: var(--accent); margin-right: 10px; }
+.rival-results .mono { font-family: var(--mono); color: #404040; }
+.rival-results p { margin: 16px 0 12px; font-size: 15px; line-height: 1.55; color: #262626; }
+.needs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 40px auto 0; max-width: 900px; text-align: left; }
+.needs > div { border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+.needs .tag { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.needs h3 { margin: 8px 0 0; font-family: var(--display); font-size: 20px; font-weight: 600; }
+.needs p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: #404040; }
+@media (max-width: 760px) { .rivals, .needs { grid-template-columns: 1fr; } }
+
 @media (prefers-reduced-motion: reduce) {
   .wave, .flow, .spin { animation: none; }
   html { scroll-behavior: auto; }

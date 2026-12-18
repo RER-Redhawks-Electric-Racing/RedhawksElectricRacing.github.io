@@ -1,5 +1,5 @@
 {
-  "intro": "Promoting Electric Propulsion (PEP) is a national collegiate competition run by the American Society of Naval Engineers (ASNE) and sponsored by the Office of Naval Research. University teams design, build and race their own electric boats. We're competing in the Crewed – Planing division, where the hull rises up and skims across the water at speed. This is our first year competing.",
+  "intro": "Promoting Electric Propulsion (PEP) is a national competition where university teams design, build and race their own electric boats. It's run by the American Society of Naval Engineers and sponsored by the Office of Naval Research. We're racing in the crewed planing class, where a driver rides aboard and the hull lifts up to skim across the water at speed. In 2027 the competition comes to the West Coast for the first time, with the first PEP West held in Bremerton on Puget Sound.",
   "scoring": [
     {
       "points": 20,
@@ -11,39 +11,87 @@
     },
     {
       "points": 60,
-      "label": "Race: 40 for finishing all 5 laps, up to 20 for a top-5 place"
+      "label": "Race, with 40 for finishing and up to 20 more for a top-five place"
     }
   ],
+  "raceDetails": [
+    {
+      "label": "Date",
+      "value": "April 2, 2027"
+    },
+    {
+      "label": "Location",
+      "value": "Bremerton, Washington"
+    },
+    {
+      "label": "Our class",
+      "value": "Crewed planing"
+    },
+    {
+      "label": "Hosted by",
+      "value": "American Society of Naval Engineers and the Submarine Industrial Base"
+    }
+  ],
+  "rivalsIntro": "PEP now brings together more than 700 students from 64 universities. Here's who we'll meet at PEP West, and the times we're chasing from last year's national race.",
+  "westField": [
+    "University of Arizona",
+    "CSU Long Beach",
+    "CSU Sacramento",
+    "San Diego State",
+    "University of New Mexico"
+  ],
+  "westFieldNote": "These universities are registered for PEP West across all classes, according to ASNE. More teams may join before race day.",
+  "resultsTitle": "2026 national planing results",
+  "results": [
+    {
+      "team": "Princeton",
+      "time": "12:34",
+      "points": "94.0"
+    },
+    {
+      "team": "Cedarville",
+      "time": "16:25",
+      "points": "92.8"
+    },
+    {
+      "team": "Stevens Institute",
+      "time": "16:44",
+      "points": "86.0"
+    }
+  ],
+  "resultsNote": "Princeton's winning run averaged about 24 mph over 5 miles. We're designing our boat to reach 30.",
+  "resultsUrl": "https://www.navalengineers.org/pep26",
+  "rulesIntro": "The competition rules set firm limits, and many of our engineering decisions start with them.",
   "rules": [
     {
       "value": "5 mi",
       "title": "Race distance",
-      "text": "Crewed boats race five 1-mile laps, earning 8 points for each completed lap."
+      "text": "Crewed boats race 5 miles. At PEP West, that means 10 laps around a half-mile course."
     },
     {
       "value": "55.5 V",
       "title": "Voltage cap",
-      "text": "Total system voltage must stay at or below 55.5 V, with capacity under 500 Ah."
+      "text": "The whole electrical system has to stay at or below 55.5 volts, with less than 500 amp-hours of battery capacity."
     },
     {
       "value": "45 min",
       "title": "Time on the water",
-      "text": "Each race-day heat is capped at 45 minutes, and there is no charging on site."
+      "text": "Each race has a 45-minute limit, and boats can't be recharged on site."
     },
     {
       "value": "0 kits",
       "title": "No pre-built drives",
-      "text": "Motor, controls, gearing, shaft and prop can't come pre-assembled. Teams integrate their own system."
+      "text": "Teams can't buy a ready-made drive system. We choose and connect the motor, controls, gearing, shaft and propeller ourselves."
     },
     {
       "value": "5 s",
       "title": "Kill switch",
-      "text": "The main power disconnect must be reachable within 5 seconds, and the battery must stay secured if the boat capsizes."
+      "text": "The driver has to be able to cut the power within 5 seconds, and the battery has to stay in place if the boat flips."
     },
     {
       "value": "6 in",
       "title": "Freeboard",
-      "text": "Fully loaded with the racer aboard, the lowest point where water could flood in must sit at least 6 inches above the waterline."
+      "text": "With the driver aboard, every opening where water could get in has to sit at least 6 inches above the waterline."
     }
   ]
 }
