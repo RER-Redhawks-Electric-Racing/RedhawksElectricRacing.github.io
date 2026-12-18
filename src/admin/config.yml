@@ -8,8 +8,8 @@ backend:
 publish_mode: simple
 media_folder: src/assets/uploads
 public_folder: /assets/uploads
-site_url: /
-display_url: /
+site_url: https://rer-redhawks-electric-racing.github.io/RedhawksElectricRacing.github.io/
+display_url: https://rer-redhawks-electric-racing.github.io/RedhawksElectricRacing.github.io/
 
 collections:
   - name: posts
