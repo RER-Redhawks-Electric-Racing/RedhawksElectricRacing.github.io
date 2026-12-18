@@ -27,6 +27,13 @@ jobs:
         uses: actions/configure-pages@v5
       - run: npm ci
       - run: npx @11ty/eleventy --pathprefix="${{ steps.pages.outputs.base_path }}/"
+      # Keeps the site behind the team PIN (the SITE_PIN secret).
+      # To launch publicly, add a repository variable SITE_LOCKED = false.
+      - name: Lock the site with the team PIN
+        if: ${{ vars.SITE_LOCKED != 'false' }}
+        env:
+          STATICRYPT_PASSWORD: ${{ secrets.SITE_PIN }}
+        run: ./lock/lock-site.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

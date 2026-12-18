@@ -79,3 +79,14 @@ Naming the repository `<org>.github.io` gives the cleanest address. Any other na
 ## Handing over to the university
 
 Add the official university account as an owner of the GitHub organization. Nothing else needs to move.
+
+## Team PIN lock (while the site is a draft)
+
+Every page is encrypted with a team PIN when the site builds, so visitors see a lock screen until they enter it. The editor at `/admin` isn't locked, because it already needs a GitHub sign-in.
+
+- **Set or change the PIN:** Settings → Secrets and variables → Actions → Secrets → `SITE_PIN`. Then re-run the latest build under the Actions tab. Use 6 or more digits, or a short phrase.
+- **Launch publicly:** Settings → Secrets and variables → Actions → Variables → add `SITE_LOCKED` with the value `false`, then re-run the build.
+- If `SITE_PIN` is missing, the build stops on purpose rather than publishing an unlocked site.
+- The lock screen design lives in `lock/lock-template.html`.
+
+Limits: this hides the finished pages, not the repository. While the repository is public, the text and images in `src/` can still be read on GitHub.
